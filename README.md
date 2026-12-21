@@ -1,4 +1,4 @@
-# NidecStudio
+# CompressorLab
 
 **V0.3 — Laboratory Edition**
 
