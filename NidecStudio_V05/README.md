@@ -2,6 +2,7 @@
 
 NIDEC Studio V0.5.1 — CF05D laboratory prototype
 ESP32 WROOM / ESP32-D0WD-V3, MicroPython 1.29.0, 4 MB flash.
+Independent personal project; not affiliated with or endorsed by any employer.
 
 WINDOWS / USB
 Run NIDEC.cmd and type a port number (11 or COM11). Select Open USB or Install.
@@ -13,8 +14,8 @@ The launchers look for PowerShell 7 on PATH, then an installed Codex runtime
 with PowerShell 7, and finally Windows PowerShell. Respect local script
 signing policy. If scripts on a network drive are blocked, use a permitted
 local copy or ask IT for a signed version. USB dashboard: http://127.0.0.1:18711/
-Installation overwrites main.py, protocol.py, index.html and the two image
-files after upload and hash checks. It preserves boot.py and uart.json.
+Installation overwrites main.py, protocol.py and index.html after upload and
+hash checks. It preserves boot.py and uart.json.
 Leave the USB console open while using the browser. Closing the console does
 not stop a compressor. Reopen NIDEC.cmd to select another port.
 Wi-Fi NIDEC-Test is OPEN. Forget an old secured profile if needed.

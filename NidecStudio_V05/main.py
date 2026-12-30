@@ -156,9 +156,6 @@ def handle(c,usb=False):
     if method=='GET' and route=='/':
         serve_file(c,'index.html','text/html; charset=utf-8')
         return
-    if method=='GET' and route in ('/hauser.jpg','/logo.png'):
-        serve_file(c,route[1:],'image/png' if route=='/logo.png' else 'image/jpeg')
-        return
     if method=='GET' and route=='/api':
         data=snapshot()
         data['usb']=usb

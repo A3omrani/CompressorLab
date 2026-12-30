@@ -18,10 +18,10 @@ if($Mode -eq 'Menu'){
  $form.ClientSize=New-Object Drawing.Size(475,265)
  $form.Font=New-Object Drawing.Font('Segoe UI',10)
  $form.FormBorderStyle='FixedDialog';$form.MaximizeBox=$false
- $picture=New-Object Windows.Forms.PictureBox
- $picture.Location=New-Object Drawing.Point(22,16);$picture.Size=New-Object Drawing.Size(166,33)
- $picture.SizeMode='Zoom';$picture.ImageLocation=Join-Path $PSScriptRoot 'logo.png'
- $form.Controls.Add($picture)
+ $heading=New-Object Windows.Forms.Label
+ $heading.SetBounds(22,18,430,33);$heading.Text='NIDEC Studio V0.5.1'
+ $heading.Font=New-Object Drawing.Font('Segoe UI',14,[Drawing.FontStyle]::Bold)
+ $form.Controls.Add($heading)
  $label=New-Object Windows.Forms.Label
  $label.SetBounds(22,64,430,26);$label.Text='USB serial port   |   Select or enter 11 or COM11'
  $form.Controls.Add($label)
@@ -85,7 +85,7 @@ def digest4(name):
  return binascii.hexlify(h.digest()).decode()
 "@
 $todo=@()
-foreach($name in 'protocol.py','logo.png','hauser.jpg','index.html','main.py'){
+foreach($name in 'protocol.py','index.html','main.py'){
  $file=(Resolve-Path "$name").Path
  $hash=(Get-FileHash $file).Hash.ToLower()
  $prev=Invoke-RawESP "print(digest4('$name') if '$name' in os.listdir() else 'missing')"
@@ -144,10 +144,9 @@ try{
    }
    $status='403 Forbidden';$type='application/json';$data=[Text.Encoding]::UTF8.GetBytes('{"error":"Access denied"}')
    if($headers['Host'] -eq '127.0.0.1:18711' -and (!$headers['Origin'] -or $headers['Origin'] -eq $base)){
-    if($verb -eq 'GET' -and $path -in '/','/logo.png','/hauser.jpg'){
-     $file=if($path -eq '/'){'index.html'}else{$path.Substring(1)}
-     $type=@{'index.html'='text/html; charset=utf-8';'logo.png'='image/png';'hauser.jpg'='image/jpeg'}[$file]
-     $data=[IO.File]::ReadAllBytes((Join-Path $PSScriptRoot $file));$status='200 OK'
+    if($verb -eq 'GET' -and $path -eq '/'){
+     $type='text/html; charset=utf-8'
+     $data=[IO.File]::ReadAllBytes((Join-Path $PSScriptRoot 'index.html'));$status='200 OK'
     }elseif(($verb -eq 'GET' -and $path -eq '/api') -or ($verb -eq 'POST' -and $headers['Origin'] -eq $base -and $headers['X-Nidec-Key'] -ceq $test.key -and $test.key -and $path -cmatch '^/(scan|poll|loopback|settings|cancel|clear|speed)(\?[A-Za-z0-9=&_-]{1,240})?$')){
      $body=Invoke-StudioRequest $path
      if($path -eq '/api'){$test=$body|ConvertFrom-Json;$body='{"port":"'+$Port+'",'+$body.Substring(1)}
