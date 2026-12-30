@@ -1,5 +1,6 @@
 NIDEC Studio V0.3 — CF05D laboratory prototype
 ESP32 WROOM / ESP32-D0WD-V3, MicroPython 1.29.0, 4 MB flash.
+Independent personal project; not affiliated with or endorsed by any employer.
 
 INSTALL (Windows CMD, after extracting this ZIP)
 Close REPL with Ctrl+] if open. Run these commands in the extracted folder:

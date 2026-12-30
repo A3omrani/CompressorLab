@@ -4,6 +4,8 @@
 
 An ESP32-based standalone web controller and monitoring tool for the Embraco CF05D variable-speed compressor inverter. Built with MicroPython, HTML, CSS and JavaScript for laboratory prototyping and engineering diagnostics.
 
+Independent personal project; not affiliated with or endorsed by any employer.
+
 ## Dashboard
 
 ![Dashboard](screenshots/dashboard.webp)
