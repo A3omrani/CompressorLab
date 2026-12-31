@@ -1,0 +1,37 @@
+name: Capture dashboard screenshots
+on:
+  push:
+    branches: [docs/screenshots-hd]
+    paths: ['capture.cjs', '.github/workflows/screenshots.yml']
+permissions:
+  contents: write
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm install --no-save --ignore-scripts playwright@1.56.1
+      - run: npx playwright install chromium
+      - name: Render both applications
+        run: |
+          mkdir -p captures
+          node capture.cjs
+          python3 - <<'PY'
+          import glob,struct
+          files = sorted(glob.glob('captures/*.png'))
+          assert len(files)==16
+          for f in files:
+              w,h=struct.unpack('>II',open(f,'rb').read(24)[16:])
+              print(f,w,h)
+              assert w==2400 and 900<h<4000
+          PY
+      - name: Save PNGs to screenshot branch
+        run: |
+          mkdir -p screenshots/hd
+          cp captures/*.png screenshots/hd/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add screenshots/hd/*.png
+          git diff --cached --quiet || git commit -m "Capture 2400px Windows and ESP32 screenshots in both themes"
+          git push origin HEAD:refs/heads/docs/screenshots-hd
