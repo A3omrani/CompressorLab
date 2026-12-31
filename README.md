@@ -19,9 +19,11 @@ This branch contains the Windows host in `desktop_app.py` and its dashboard in `
 
 > **Laboratory use only.** Keep an independent means of stopping the equipment. Closing the dashboard, exiting the app or disconnecting USB does not issue a stop command. The displayed RPM is the inverter's configured setpoint, not measured shaft speed.
 
-## Dashboard (ESP32 V0.3)
+## Windows Desktop preview
 
-![Dashboard](screenshots/dashboard.webp)
+[![CompressorLab Desktop dashboard in dark mode](screenshots/hd/windows-dashboard-dark.png)](screenshots/hd/windows-dashboard-dark.png)
+
+*Simulated readings and serial traffic. [View all 16 screenshots](#screenshots) in both themes.*
 
 ## Features
 
@@ -31,18 +33,27 @@ This branch contains the Windows host in `desktop_app.py` and its dashboard in `
 - UART diagnostics, checksum validation, and loopback testing.
 - Dark and light themes with local web assets. The ESP32 edition includes Wi-Fi AP, GPIO and polarity settings. Desktop uses a Windows COM port and requires hardware polarity configuration.
 
-## ESP32 screenshots
+## Screenshots
 
-### Trends and CSV
-![Trends](screenshots/trends.webp)
+Each screenshot opens at full resolution (2,400 pixels wide). Both editions were rendered in Chromium with simulated readings, port details and serial logs. These examples do not represent hardware tests.
 
-### Diagnostics
-![Diagnostics](screenshots/diagnostics.webp)
+### Windows Desktop
 
-### Settings
-![Settings](screenshots/settings.webp)
+| Dark | Light |
+| :---: | :---: |
+| [![Windows Desktop Dashboard in dark mode](screenshots/hd/windows-dashboard-dark.png)](screenshots/hd/windows-dashboard-dark.png)<br>Dashboard | [![Windows Desktop Dashboard in light mode](screenshots/hd/windows-dashboard-light.png)](screenshots/hd/windows-dashboard-light.png)<br>Dashboard |
+| [![Windows Desktop Trends and CSV in dark mode](screenshots/hd/windows-trends-dark.png)](screenshots/hd/windows-trends-dark.png)<br>Trends and CSV | [![Windows Desktop Trends and CSV in light mode](screenshots/hd/windows-trends-light.png)](screenshots/hd/windows-trends-light.png)<br>Trends and CSV |
+| [![Windows Desktop Diagnostics in dark mode](screenshots/hd/windows-diagnostics-dark.png)](screenshots/hd/windows-diagnostics-dark.png)<br>Diagnostics | [![Windows Desktop Diagnostics in light mode](screenshots/hd/windows-diagnostics-light.png)](screenshots/hd/windows-diagnostics-light.png)<br>Diagnostics |
+| [![Windows Desktop Settings in dark mode](screenshots/hd/windows-settings-dark.png)](screenshots/hd/windows-settings-dark.png)<br>Settings | [![Windows Desktop Settings in light mode](screenshots/hd/windows-settings-light.png)](screenshots/hd/windows-settings-light.png)<br>Settings |
 
-Screenshots are rendered from the actual application and resized for repository previews (480 px wide); example trend data are simulated.
+### ESP32 V0.3
+
+| Dark | Light |
+| :---: | :---: |
+| [![ESP32 V0.3 Dashboard in dark mode](screenshots/hd/esp32-dashboard-dark.png)](screenshots/hd/esp32-dashboard-dark.png)<br>Dashboard | [![ESP32 V0.3 Dashboard in light mode](screenshots/hd/esp32-dashboard-light.png)](screenshots/hd/esp32-dashboard-light.png)<br>Dashboard |
+| [![ESP32 V0.3 Trends and CSV in dark mode](screenshots/hd/esp32-trends-dark.png)](screenshots/hd/esp32-trends-dark.png)<br>Trends and CSV | [![ESP32 V0.3 Trends and CSV in light mode](screenshots/hd/esp32-trends-light.png)](screenshots/hd/esp32-trends-light.png)<br>Trends and CSV |
+| [![ESP32 V0.3 Diagnostics in dark mode](screenshots/hd/esp32-diagnostics-dark.png)](screenshots/hd/esp32-diagnostics-dark.png)<br>Diagnostics | [![ESP32 V0.3 Diagnostics in light mode](screenshots/hd/esp32-diagnostics-light.png)](screenshots/hd/esp32-diagnostics-light.png)<br>Diagnostics |
+| [![ESP32 V0.3 Settings in dark mode](screenshots/hd/esp32-settings-dark.png)](screenshots/hd/esp32-settings-dark.png)<br>Settings | [![ESP32 V0.3 Settings in light mode](screenshots/hd/esp32-settings-light.png)](screenshots/hd/esp32-settings-light.png)<br>Settings |
 
 ## ESP32 setup
 
