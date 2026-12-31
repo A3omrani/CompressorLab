@@ -1,8 +1,13 @@
-NIDEC Studio V0.3 — CF05D laboratory prototype
+CompressorLab — ESP32 V0.3 setup (dashboard label: NIDEC Studio)
+For Windows Desktop, skip the ESP32 installation steps and see
+https://github.com/A3omrani/CompressorLab/blob/desktop-windows/DESKTOP.md
+
 ESP32 WROOM / ESP32-D0WD-V3, MicroPython 1.29.0, 4 MB flash.
 Independent personal project; not affiliated with or endorsed by any employer.
 
-INSTALL (Windows CMD, after extracting this ZIP)
+INSTALL ESP32 PROJECT FILES (Windows CMD, MicroPython already installed)
+Install mpremote on the host with python -m pip install mpremote.
+Replace COM18 with the port of the ESP32.
 Close REPL with Ctrl+] if open. Run these commands in the extracted folder:
   python -m mpremote connect COM18 fs cp protocol.py :protocol.py
   python -m mpremote connect COM18 fs cp main.py :main.py
@@ -52,4 +57,4 @@ Diagnostic log keeps 40 serial events. No raw HEX sending interface.
 
 Source: Embraco CF05D Inverter Product Manual, May 2020, pp. 29–34.
 Host-side syntax and protocol tests performed; physical ESP32/inverter and
-browser integration must still be verified. No firmware reflash required.
+browser integration must still be verified.
