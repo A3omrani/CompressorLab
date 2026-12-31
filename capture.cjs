@@ -7,7 +7,7 @@ page.on('pageerror',e=>{throw e});
 let data= {connected:true,polling:true,port_open:true,ports:[{device:'COM5',label:'COM5 — USB Serial Port'}],settings:{baud:600,port:'COM5',verified:1,interval:400,timeout:850,tx:17,rx:16,itx:1,irx:1},key:'demo',heap:149504,logs:[],stats:{sent:840,valid:840,timeouts:0,bad:0,errors:0},state:'Running',flags:[],age:{rpm:3,status:3,power:2,temp:2,bus:1,trials:1,limit:0},command:'3000 RPM: Reply: Running',seq:0,uptime:0,values:{}};
 await page.addInitScript(()=>{window.setInterval=()=>0});await page.route('http://127.0.0.1:8123/**',r=>r.request().url().endsWith('/api')?r.fulfill({json:data}):r.fulfill({contentType:'text/html',body:fs.readFileSync(path)}));
 await page.goto('http://127.0.0.1:8123/');await page.waitForFunction(()=>snapshot!==null,null,{timeout:3000});
-await page.locator('#rpm').fill('3000');await page.click('#record');
+await page.locator('#rpm').fill('3000');await page.click('[data-tab="history"]');await page.click('#record');await page.click('[data-tab="dash"]');
 await page.evaluate(d=>{
 const hex=a=>[...a,(-a.reduce((s,n)=>s+n,0))&255].map(n=>n.toString(16).padStart(2,'0').toUpperCase()).join(' ');
 for(let i=1;i<=120;i++){
