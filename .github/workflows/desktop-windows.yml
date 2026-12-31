@@ -1,0 +1,33 @@
+name: Build portable Windows EXE
+on:
+  push:
+    branches: [desktop-windows]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: x64
+      - name: Install build dependencies
+        run: python -m pip install -r requirements-desktop.txt
+      - name: Test desktop host
+        run: python -m unittest -v test_desktop
+      - name: Bundle standalone EXE
+        run: python -m PyInstaller --noconfirm --clean --onefile --windowed --name CompressorLab --add-data "desktop/index.html;desktop" desktop_app.py
+      - name: Smoke test packaged executable
+        shell: pwsh
+        run: |
+          $p = Start-Process -FilePath ".\dist\CompressorLab.exe" -ArgumentList "--self-test" -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "Packaged executable failed self-test: $($p.ExitCode)" }
+          Get-FileHash ".\dist\CompressorLab.exe" -Algorithm SHA256 | Format-List
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CompressorLab-Windows-x64
+          path: dist/CompressorLab.exe
+          if-no-files-found: error
